@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ying - AI & Full-Stack Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--accent:#6366f1;--accent2:#818cf8;--text:#e2e8f0;--muted:#94a3b8;--green:#22c55e;--orange:#f59e0b}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.container{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{padding:80px 0 60px;text-align:center}
+.hero h1{font-size:2.5rem;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .subtitle{font-size:1.2rem;color:var(--muted);margin-bottom:24px}
+.hero .tagline{font-size:1rem;color:var(--text);max-width:600px;margin:0 auto 32px}
+.stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:1.8rem;font-weight:700;color:var(--accent2)}
+.stat .label{font-size:.85rem;color:var(--muted)}
+
+/* Skills */
+.skills{padding:40px 0;border-top:1px solid var(--border)}
+.skills h2{font-size:1.4rem;margin-bottom:20px;text-align:center}
+.skill-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.skill-tag{background:var(--card);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:.85rem;color:var(--muted)}
+.skill-tag.hot{border-color:var(--accent);color:var(--accent2)}
+.skill-tag.fire{border-color:var(--orange);color:var(--orange)}
+
+/* Projects */
+.projects{padding:60px 0}
+.projects h2{font-size:1.6rem;margin-bottom:32px;text-align:center}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:20px;transition:border-color .2s}
+.project-card:hover{border-color:var(--accent)}
+.project-card.featured{border-color:var(--accent);background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(34,197,94,.05))}
+.project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.project-card h3{font-size:1.2rem;font-weight:600}
+.badge{font-size:.75rem;padding:4px 10px;border-radius:12px;font-weight:500}
+.badge.live{background:rgba(34,197,94,.15);color:var(--green)}
+.badge.npm{background:rgba(99,102,241,.15);color:var(--accent2)}
+.badge.prod{background:rgba(245,158,11,.15);color:var(--orange)}
+.project-card p{color:var(--muted);margin-bottom:14px;font-size:.95rem}
+.tech-stack{display:flex;flex-wrap:wrap;gap:6px}
+.tech{background:rgba(255,255,255,.05);padding:3px 10px;border-radius:6px;font-size:.8rem;color:var(--muted)}
+.metrics{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap}
+.metric{font-size:.85rem;color:var(--muted)}
+.metric strong{color:var(--text)}
+
+/* Services */
+.services{padding:60px 0;border-top:1px solid var(--border)}
+.services h2{font-size:1.6rem;margin-bottom:32px;text-align:center}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px}
+.service-card h3{font-size:1.05rem;margin-bottom:8px}
+.service-card .price{color:var(--green);font-weight:600;font-size:.95rem;margin-bottom:8px}
+.service-card ul{list-style:none;padding:0}
+.service-card li{font-size:.85rem;color:var(--muted);padding:3px 0}
+.service-card li::before{content:"\2713 ";color:var(--green)}
+
+/* CTA */
+.cta{padding:60px 0;text-align:center;border-top:1px solid var(--border)}
+.cta h2{font-size:1.6rem;margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 32px;border-radius:8px;font-size:1rem;font-weight:600;transition:background .2s}
+.cta-btn:hover{background:var(--accent2);text-decoration:none}
+.cta-links{margin-top:20px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.cta-links a{color:var(--muted);font-size:.9rem}
+
+footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem}
+  .stats{gap:20px}
+  .stat .num{font-size:1.4rem}
+  .service-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <section class="hero">
+    <h1>Ying</h1>
+    <p class="subtitle">AI & Full-Stack Developer</p>
+    <p class="tagline">I build AI-powered solutions that automate operations, boost conversions, and save businesses thousands of hours. Specializing in AI Agents, MCP Servers, and Shopify integrations.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">8+</div><div class="label">Years Experience</div></div>
+      <div class="stat"><div class="num">30</div><div class="label">MCP Tools (npm)</div></div>
+      <div class="stat"><div class="num">23</div><div class="label">AI Templates</div></div>
+      <div class="stat"><div class="num">16</div><div class="label">Claude Code Skills</div></div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Technical Skills</h2>
+    <div class="skill-grid">
+      <span class="skill-tag fire">AI Agents & MCP</span>
+      <span class="skill-tag fire">OpenAI / Claude / DeepSeek</span>
+      <span class="skill-tag hot">LangChain & RAG</span>
+      <span class="skill-tag hot">Shopify API</span>
+      <span class="skill-tag">TypeScript</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">React / Next.js</span>
+      <span class="skill-tag">Node.js / Express</span>
+      <span class="skill-tag">Go</span>
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">PostgreSQL / MongoDB</span>
+      <span class="skill-tag">Redis</span>
+      <span class="skill-tag">Docker</span>
+      <span class="skill-tag hot">Frida (Reverse Engineering)</span>
+      <span class="skill-tag hot">n8n Automation</span>
+      <span class="skill-tag">Web Scraping</span>
+      <span class="skill-tag">Vue.js</span>
+    </div>
+  </section>
+
+  <section class="projects">
+    <h2>Featured Projects</h2>
+
+    <div class="project-card featured">
+      <div class="project-header">
+        <h3>Shopify MCP Server</h3>
+        <span class="badge npm">npm package</span>
+      </div>
+      <p>Model Context Protocol server that connects AI agents (Claude, GPT) to Shopify stores. 16 tools covering products CRUD, order tracking, inventory control, customer lookup, and sales analytics. Let AI agents manage your entire Shopify store.</p>
+      <div class="tech-stack">
+        <span class="tech">TypeScript</span>
+        <span class="tech">MCP SDK</span>
+        <span class="tech">Shopify Admin API</span>
+        <span class="tech">Node.js</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>16</strong> AI Tools</span>
+        <span class="metric"><strong>5</strong> API Domains</span>
+        <span class="metric">Open Source (MIT)</span>
+        <span class="metric"><a href="https://www.npmjs.com/package/@xmqywxkris/shopify-store-mcp" style="color:var(--accent2)">Install from npm</a></span>
+      </div>
+    </div>
+
+    <div class="project-card featured">
+      <div class="project-header">
+        <h3>Google Sheets MCP Server</h3>
+        <span class="badge npm">npm package</span>
+      </div>
+      <p>MCP server connecting AI agents to Google Sheets. 14 tools for complete spreadsheet control: read/write ranges, create spreadsheets, append rows, format cells, search data. Fills the biggest gap in the MCP ecosystem — no official solution exists.</p>
+      <div class="tech-stack">
+        <span class="tech">TypeScript</span>
+        <span class="tech">MCP SDK</span>
+        <span class="tech">Google Sheets API v4</span>
+        <span class="tech">Zod</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>14</strong> AI Tools</span>
+        <span class="metric">Service Account + API Key</span>
+        <span class="metric">Open Source (MIT)</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>ChatWise - AI Shopping Assistant</h3>
+        <span class="badge live">SaaS Product</span>
+      </div>
+      <p>AI chatbot SaaS for Shopify stores. Auto-syncs product catalog, answers customer questions in 50+ languages, recommends products based on context. One-line embed code, 5-minute setup. Includes admin dashboard for conversation analytics.</p>
+      <div class="tech-stack">
+        <span class="tech">Node.js</span>
+        <span class="tech">Express</span>
+        <span class="tech">SQLite</span>
+        <span class="tech">OpenAI API</span>
+        <span class="tech">Vanilla JS Widget</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>50+</strong> Languages</span>
+        <span class="metric"><strong>5min</strong> Setup</span>
+        <span class="metric">Full Admin Dashboard</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Shopify AI Copywriter</h3>
+        <span class="badge live">SaaS Product</span>
+      </div>
+      <p>AI-powered product listing optimization tool for Shopify sellers. Generates SEO-optimized titles, compelling descriptions, meta tags, product tags, and social media captions from basic product info. Supports OpenAI, DeepSeek, and any compatible API.</p>
+      <div class="tech-stack">
+        <span class="tech">Node.js</span>
+        <span class="tech">Express</span>
+        <span class="tech">OpenAI SDK</span>
+        <span class="tech">DeepSeek</span>
+        <span class="tech">SEO</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>5</strong> Content Types</span>
+        <span class="metric">SEO Optimized</span>
+        <span class="metric">Multi-LLM Support</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Shopify SEO Checker</h3>
+        <span class="badge live">Free Tool</span>
+      </div>
+      <p>Instant SEO audit for any Shopify store. Analyzes meta tags, product catalog, technical health, and content quality. Generates a scored report card (A+ to F) with actionable recommendations. Runs entirely client-side — no backend needed.</p>
+      <div class="tech-stack">
+        <span class="tech">Vanilla JS</span>
+        <span class="tech">Shopify API</span>
+        <span class="tech">SEO Analysis</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>4</strong> Audit Categories</span>
+        <span class="metric">Instant Results</span>
+        <span class="metric">Free Forever</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>n8n Shopify AI Templates</h3>
+        <span class="badge live">Marketplace</span>
+      </div>
+      <p>23 production-ready n8n AI workflow templates covering e-commerce, content marketing, business operations, healthcare, legal, and finance verticals. Each template integrates AI APIs with structured JSON parsing, error handling, and conditional routing.</p>
+      <div class="tech-stack">
+        <span class="tech">n8n</span>
+        <span class="tech">Shopify API</span>
+        <span class="tech">OpenAI</span>
+        <span class="tech">Webhooks</span>
+        <span class="tech">Automation</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>6</strong> Templates</span>
+        <span class="metric">Zero-code Setup</span>
+        <span class="metric">Plug & Play</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>MyAgent - Personal AI Platform</h3>
+        <span class="badge prod">Platform</span>
+      </div>
+      <p>Self-hosted AI agent framework with multi-persona support, long-term memory via embeddings, Feishu bot integration, and web relay. Features JWT auth, React+Ant Design frontend, and pluggable LLM backends. Built for extensibility.</p>
+      <div class="tech-stack">
+        <span class="tech">Python</span>
+        <span class="tech">React</span>
+        <span class="tech">Ant Design</span>
+        <span class="tech">Claude/Doubao LLM</span>
+        <span class="tech">Embeddings</span>
+      </div>
+      <div class="metrics">
+        <span class="metric">Multi-Agent</span>
+        <span class="metric">Memory System</span>
+        <span class="metric">Self-hosted</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Cross-Border E-commerce ERP</h3>
+        <span class="badge prod">Production System</span>
+      </div>
+      <p>Full-featured ERP system for cross-border e-commerce operations. Multi-store management across platforms, automated order processing, inventory synchronization, competitor price monitoring, and warehouse management. Handles 10K+ orders across multiple stores.</p>
+      <div class="tech-stack">
+        <span class="tech">React</span>
+        <span class="tech">Node.js</span>
+        <span class="tech">PostgreSQL</span>
+        <span class="tech">Shopify API</span>
+        <span class="tech">Python</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>10K+</strong> Orders</span>
+        <span class="metric">Multi-store</span>
+        <span class="metric">Real-time Sync</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>AI-Powered PPT Generator</h3>
+        <span class="badge prod">Production</span>
+      </div>
+      <p>Automated presentation system using AI and vector embeddings. Features multi-template management, product selection engine with custom rules, SSE-based real-time progress streaming, and full embedding pipeline for content matching.</p>
+      <div class="tech-stack">
+        <span class="tech">Python</span>
+        <span class="tech">pgvector</span>
+        <span class="tech">React</span>
+        <span class="tech">SSE</span>
+        <span class="tech">OpenAI Embeddings</span>
+      </div>
+      <div class="metrics">
+        <span class="metric">RAG Pipeline</span>
+        <span class="metric">Multi-template</span>
+        <span class="metric">Real-time SSE</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Enterprise AI Platform (YepAI)</h3>
+        <span class="badge prod">151K+ Lines</span>
+      </div>
+      <p>Large-scale enterprise AI SaaS platform. Multi-module architecture with AI training, data analytics, user management, and integrations. Full production deployment with authentication, role-based access, and real-time dashboards.</p>
+      <div class="tech-stack">
+        <span class="tech">React</span>
+        <span class="tech">TypeScript</span>
+        <span class="tech">Node.js</span>
+        <span class="tech">PostgreSQL</span>
+        <span class="tech">AI/ML Pipeline</span>
+      </div>
+      <div class="metrics">
+        <span class="metric"><strong>151K+</strong> Lines of Code</span>
+        <span class="metric">Enterprise Scale</span>
+        <span class="metric">Multi-tenant</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <h2>Services</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>AI Agent & MCP Development</h3>
+        <div class="price">From $500</div>
+        <ul>
+          <li>Custom MCP servers for any SaaS tool</li>
+          <li>AI agent workflows (Claude, GPT, DeepSeek)</li>
+          <li>RAG systems with vector search</li>
+          <li>Production-grade deployment</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <h3>AI Chatbot for E-commerce</h3>
+        <div class="price">From $500</div>
+        <ul>
+          <li>Custom AI shopping assistant</li>
+          <li>Product catalog auto-sync</li>
+          <li>Multi-language support (50+)</li>
+          <li>Analytics dashboard included</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <h3>Shopify App Development</h3>
+        <div class="price">From $500</div>
+        <ul>
+          <li>Custom Shopify apps (public/private)</li>
+          <li>API integrations & webhooks</li>
+          <li>ERP/inventory connections</li>
+          <li>Order automation workflows</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <h3>AI Automation & Workflows</h3>
+        <div class="price">From $40/hr</div>
+        <ul>
+          <li>Data processing pipelines</li>
+          <li>Web scraping + AI analysis</li>
+          <li>Content generation systems</li>
+          <li>API integration & orchestration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Let's Build Something Together</h2>
+    <p>Available for freelance projects. AI agents, MCP servers, Shopify integrations, and automation workflows. Free 15-minute consultation.</p>
+    <a href="https://www.upwork.com/freelancers/~012be85fee901e77ee" class="cta-btn">Hire Me on Upwork</a>
+    <div class="cta-links">
+      <a href="https://github.com/xmqywx">GitHub</a>
+      <a href="https://www.npmjs.com/package/@xmqywxkris/shopify-store-mcp">npm: @xmqywxkris/shopify-store-mcp</a>
+      <a href="https://www.npmjs.com/package/@xmqywxkris/google-sheets-mcp">npm: @xmqywxkris/google-sheets-mcp</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">&copy; 2026 Ying. Built with code, not templates.</div>
+</footer>
+
+</body>
+</html>
